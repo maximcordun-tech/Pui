@@ -140,6 +140,37 @@
   .chat-chips button { flex: none; font: inherit; font-size: 14px; min-height: 36px; padding: 0 12px; border: 1px solid rgba(31,42,28,.3); border-radius: 999px; background: #fff; color: var(--p-ink); cursor: pointer; }
   .chat-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid rgba(31,42,28,.15); }
   .chat-form input { flex: 1; min-width: 0; font: inherit; padding: 10px 12px; min-height: 44px; border: 1.5px solid rgba(31,42,28,.3); border-radius: 6px; }
+  /* why us: three advantages beside the chick */
+  #ferma h2 { margin: 0 0 32px; }
+  .perks { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+  .perks li { display: grid; grid-template-columns: 64px 1fr; gap: 20px; align-items: start; }
+  .perks__ic { width: 64px; height: 64px; border-radius: 50%; background: var(--p-surface); display: grid; place-items: center; font-size: 32px; line-height: 1; }
+  .perks strong { display: block; font: var(--display-weight) 28px/34px var(--font-display); letter-spacing: -0.02em; }
+  .perks p { margin: 6px 0 0; font-size: 17px; line-height: 26px; color: var(--p-muted); }
+  /* how to order: three numbered steps */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; counter-reset: none; }
+  .steps li { border-top: 2px solid var(--p-ink); padding-top: 24px; }
+  .steps__n { display: block; font: var(--display-weight) 64px/1 var(--font-display); color: var(--p-accent); margin-bottom: 16px; }
+  .steps h3 { font: var(--display-weight) 28px/34px var(--font-display); margin: 0 0 8px; }
+  .steps p { margin: 0; font-size: 17px; line-height: 26px; }
+  .steps a { font-weight: 600; white-space: nowrap; }
+  .steps__cta { margin-top: 40px; }
+  @media (max-width: 767px) { .steps { grid-template-columns: 1fr; gap: 24px; } .steps__n { font-size: 48px; } }
+  /* questions: native disclosure rows */
+  .qa { max-width: 820px; border-top: 1px solid rgba(31,42,28,.18); }
+  .qa details { border-bottom: 1px solid rgba(31,42,28,.18); }
+  .qa summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 64px; padding: 16px 0; font: var(--display-weight) 24px/30px var(--font-display); }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary::after { content: "+"; font: 400 30px/1 var(--font-text); transition: transform 300ms cubic-bezier(.2,.8,.2,1); flex: none; }
+  .qa details[open] summary::after { transform: rotate(45deg); }
+  .qa summary:focus-visible { outline: 3px solid var(--p-accent); outline-offset: 2px; }
+  .qa p { margin: 0 0 20px; font-size: 17px; line-height: 26px; max-width: 64ch; }
+  @media (max-width: 639px) { .qa summary { font-size: 20px; line-height: 26px; } }
+  .map { display: block; width: 100%; height: 380px; border: 0; margin-top: 40px; background: var(--p-surface); }
+  @media (max-width: 639px) { .map { height: 300px; } }
+  @media (min-width: 1024px) and (max-width: 1239px) { .nav__item--wide { display: none; } }
+  .footer__phones { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .footer__phones a { font-weight: 600; }
   .statement .mo-wh__text { font: var(--display-weight) clamp(32px, 4.2vw, 60px)/1.15 var(--font-display); letter-spacing: -0.02em; max-width: 20ch; }
 
   /* compact rhythm (the client asked for less space between sections): sections as tall as their content */
@@ -228,10 +259,11 @@
     <a class="skip-link" href="#top">Sari la conținut</a>
     <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Pui Corjeuți</a>
     <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item"><a class="nav__link" href="#pui">Puii și prețuri</a></div>
-      <div class="nav__item"><a class="nav__link" href="#ingrijire">Îngrijire</a></div>
-      <div class="nav__item"><a class="nav__link" href="#vizita">Program</a></div>
-      <div class="nav__item"><a class="nav__link" href="#recenzii">Recenzii</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pui">Prețuri</a></div>
+      <div class="nav__item"><a class="nav__link" href="#cum">Cum comandați</a></div>
+      <div class="nav__item nav__item--wide"><a class="nav__link" href="#ingrijire">Îngrijire</a></div>
+      <div class="nav__item nav__item--wide"><a class="nav__link" href="#intrebari">Întrebări</a></div>
+      <div class="nav__item"><a class="nav__link" href="#vizita">Contact</a></div>
     </nav>
     <div class="nav__actions">
       <button class="btn btn--secondary" type="button" data-chat-open aria-controls="chat" aria-expanded="false">Chat</button>
@@ -299,31 +331,6 @@
         </div>
       </div>
     </div></div>
-  </section>
-
-  <section class="section" id="vizita" data-place="visit" aria-labelledby="vizita-h">
-    <div class="wrap grid grid--top">
-      <div class="visit swing3d span-6">
-        <h2 id="vizita-h" data-tw>Program și telefoane</h2>
-        <p class="live" data-tw>Vânzări de la 7:00 la 19:00, în zilele stabilite. Vă sunăm noi cu ziua.</p>
-        <div class="visit-cols">
-          <div>
-            <address class="visit__address" data-tw>Corjeuți,<br>raionul Briceni</address>
-            <p><a class="link" href="https://www.google.com/maps?q=48.193331,27.046609" target="_blank" rel="noopener">Vezi locația pe hartă</a></p>
-          </div>
-          <div>
-            <dl class="hours"><dt data-tw>Vânzări</dt><dd data-tw>7:00 – 19:00</dd><dt data-tw>Zilele</dt><dd data-tw>stabilite cu fiecare client</dd><dt data-tw>Sezonul</dt><dd data-tw>martie – octombrie</dd></dl>
-          </div>
-        </div>
-        <ul class="phones">
-          <li data-tw>Administrator <a class="ph-num" href="tel:+37369132335">069 132 335</a> <a href="viber://chat?number=%2B37369132335">Viber</a> <a href="https://wa.me/37369132335" target="_blank" rel="noopener">WhatsApp</a></li>
-          <li data-tw>Suport <a class="ph-num" href="tel:+37369045002">069 045 002</a> <a href="viber://chat?number=%2B37369045002">Viber</a> <a href="https://wa.me/37369045002" target="_blank" rel="noopener">WhatsApp</a></li>
-          <li data-tw>Suport <a class="ph-num" href="tel:+37369026436">069 026 436</a> <a href="viber://chat?number=%2B37369026436">Viber</a> <a href="https://wa.me/37369026436" target="_blank" rel="noopener">WhatsApp</a></li>
-          <li data-tw>Număr fix <a class="ph-num" href="tel:+37324757166">0247 57 166</a></li>
-        </ul>
-      </div>
-      <figure class="pl-photo pl-photo--end swing3d span-6 start-7" style="--pl-r: .8"><img src="assets/img/u-1615828277068-3897b6b58673.jpg" alt="Un pui alb, ținut în palmă" loading="lazy" data-source="stand-in" data-subject="chick in hand"></figure>
-    </div>
   </section>
 
   <section class="section" id="pui" aria-labelledby="pui-h">
@@ -395,10 +402,32 @@
     </div>
   </section>
 
-  <section class="section statement" id="ferma" aria-label="Despre fermă">
+  <section class="section statement" id="ferma" aria-labelledby="ferma-h">
     <div class="wrap ferma-grid">
       <div class="chick3d swing3d" data-chick3d aria-hidden="true"><img src="assets/img/u-1589050593767-a754dd738587.jpg" alt="" class="chick3d__still"></div>
-      <p class="mo-wh__text" data-tw>Suntem o fermă din Corjeuți, pe piață de mai mult de zece ani. Vindem pui Hubbard vii și fiecare pleacă de la noi <strong>vaccinat</strong> cu toate vaccinurile potrivite vârstei lui.</p>
+      <div>
+        <h2 id="ferma-h" data-tw>De ce să luați puii de la noi</h2>
+        <ul class="perks">
+          <li><span class="perks__ic" aria-hidden="true">🐔</span><div><strong data-tw>Peste 10 ani de experiență</strong><p data-tw>Creștem și vindem pui Hubbard de mai mult de zece ani.</p></div></li>
+          <li><span class="perks__ic" aria-hidden="true">💉</span><div><strong data-tw>Pui vaccinați</strong><p data-tw>Fiecare pui pleacă de la noi cu toate vaccinurile potrivite vârstei lui.</p></div></li>
+          <li><span class="perks__ic" aria-hidden="true">🏡</span><div><strong data-tw>Fermă locală din Corjeuți</strong><p data-tw>Fiecare client e ascultat și ajutat. Vă răspundem la orice întrebare despre pui.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cum" aria-labelledby="cum-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="cum-h" data-tw>Cum comandați</h2>
+        <p data-tw>Trei pași, de la comandă până la puii acasă.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="steps__n" aria-hidden="true">1</span><h3 data-tw>Comandați</h3><p data-tw>Apăsați „Comandă pui” sau sunați la administrator, <a class="ph-num" href="tel:+37369132335">069 132 335</a>.</p></li>
+        <li><span class="steps__n" aria-hidden="true">2</span><h3 data-tw>Vă sunăm cu ziua</h3><p data-tw>Vânzările sunt în zilele stabilite. Vă sunăm noi și vă spunem când să veniți.</p></li>
+        <li><span class="steps__n" aria-hidden="true">3</span><h3 data-tw>Veniți după pui</h3><p data-tw>Între 7:00 și 19:00, cu o cutie, o ladă sau un sac. Plătiți în lei sau cu cardul.</p></li>
+      </ol>
+      <div class="btn-row steps__cta"><a class="btn btn--primary" href="comanda.html">Comandă pui</a></div>
     </div>
   </section>
 
@@ -412,8 +441,7 @@
           </div>
           <ul class="tips">
             <li data-tw>Puneți pe jos paie sau rumeguș, uscat și fără mucegai.</li>
-            <li data-tw>Când veniți după pui, luați o cutie, o ladă sau un sac.</li>
-            <li data-tw>Plătiți în lei sau cu cardul, la ridicare.</li>
+            <li data-tw>Dați-le mâncare făcută după rețeta noastră.</li>
           </ul>
         </div>
         <div class="recipe span-5 start-8">
@@ -434,7 +462,9 @@
   </section>
 
 
-  <section class="section" id="recenzii" aria-labelledby="recenzii-h">
+  <!-- recenziile: ascunse până există recenzii reale de la clienți (ștergeți „hidden” ca să apară) -->
+  <section class="section" id="recenzii" aria-labelledby="recenzii-h" hidden>
+
     <div class="wrap grid grid--top">
       <div class="span-6">
         <div class="section-head">
@@ -451,6 +481,49 @@
       <figure class="pl-photo pl-photo--end swing3d span-5 start-8" style="--pl-r: .8"><img src="assets/img/u-1780832612785-4fa4e83f3e7c.jpg" alt="Un pui galben pe paie uscate" loading="lazy" data-source="stand-in" data-subject="chick on straw"></figure>
     </div>
   </section>
+
+  <section class="section" id="intrebari" aria-labelledby="intrebari-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="intrebari-h" data-tw>Întrebări frecvente</h2>
+      </div>
+      <!-- răspunsurile marcate data-assumed trebuie confirmate de fermă -->
+      <div class="qa">
+        <details><summary>Livrați puii acasă?</summary><p data-assumed>Nu, puii se ridică de la fermă, din Corjeuți, între 7:00 și 19:00, în ziua stabilită la telefon.</p></details>
+        <details><summary>Câți pui pot lua minim?</summary><p data-assumed>Spuneți-ne câți pui vă trebuie când comandați. Dacă e un număr mic, sunați-ne și vă spunem dacă se poate.</p></details>
+        <details><summary>Sunt vaccinați?</summary><p>Da. Toți puii sunt vaccinați cu vaccinurile potrivite vârstei, înainte să fie vânduți.</p></details>
+        <details><summary>Trebuie avans?</summary><p>Doar pentru 2kg+: 10% din cost. La 500–600g și 1kg plătiți totul la ridicare, în lei sau cu cardul.</p></details>
+        <details><summary>Când mă pot înscrie?</summary><p>500–600g: după Anul Nou. 1kg: din martie. 2kg+: din mai. Puii se ridică din martie până în octombrie.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="vizita" data-place="visit" aria-labelledby="vizita-h">
+    <div class="wrap grid grid--top">
+      <div class="visit swing3d span-6">
+        <h2 id="vizita-h" data-tw>Contact și program</h2>
+        <p class="live" data-tw>Vânzări de la 7:00 la 19:00, în zilele stabilite. Vă sunăm noi cu ziua.</p>
+        <div class="visit-cols">
+          <div>
+            <address class="visit__address" data-tw>Corjeuți,<br>raionul Briceni</address>
+            <p><a class="link" href="https://www.google.com/maps?q=48.193331,27.046609" target="_blank" rel="noopener">Vezi locația pe hartă</a></p>
+          </div>
+          <div>
+            <dl class="hours"><dt data-tw>Vânzări</dt><dd data-tw>7:00 – 19:00</dd><dt data-tw>Zilele</dt><dd data-tw>stabilite cu fiecare client</dd><dt data-tw>Sezonul</dt><dd data-tw>martie – octombrie</dd></dl>
+          </div>
+        </div>
+        <ul class="phones">
+          <li data-tw>Administrator <a class="ph-num" href="tel:+37369132335">069 132 335</a> <a href="viber://chat?number=%2B37369132335">Viber</a> <a href="https://wa.me/37369132335" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li data-tw>Suport <a class="ph-num" href="tel:+37369045002">069 045 002</a> <a href="viber://chat?number=%2B37369045002">Viber</a> <a href="https://wa.me/37369045002" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li data-tw>Suport <a class="ph-num" href="tel:+37369026436">069 026 436</a> <a href="viber://chat?number=%2B37369026436">Viber</a> <a href="https://wa.me/37369026436" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li data-tw>Număr fix <a class="ph-num" href="tel:+37324757166">0247 57 166</a></li>
+        </ul>
+      </div>
+      <figure class="pl-photo pl-photo--end swing3d span-6 start-7" style="--pl-r: .8"><img src="assets/img/u-1615828277068-3897b6b58673.jpg" alt="Un pui alb, ținut în palmă" loading="lazy" data-source="stand-in" data-subject="chick in hand"></figure>
+    </div>
+    <div class="wrap"><iframe class="map" title="Harta: ferma din Corjeuți" src="https://www.google.com/maps?q=48.193331,27.046609&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </section>
+
 </main>
 
 <footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
@@ -471,7 +544,13 @@
         </div>
         <div class="span-6 start-7 stack-4">
           <h3>Contact</h3>
-          <p>Administrator: <a href="tel:+37369132335">069 132 335</a></p>
+          <ul class="footer__phones">
+            <li>Administrator: <a href="tel:+37369132335">069 132 335</a> · <a href="viber://chat?number=%2B37369132335">Viber</a></li>
+            <li>Suport: <a href="tel:+37369045002">069 045 002</a> · <a href="viber://chat?number=%2B37369045002">Viber</a></li>
+            <li>Suport: <a href="tel:+37369026436">069 026 436</a> · <a href="viber://chat?number=%2B37369026436">Viber</a></li>
+            <li>Număr fix: <a href="tel:+37324757166">0247 57 166</a></li>
+          </ul>
+          <p>Vânzări 7:00 – 19:00, în zilele stabilite, martie – octombrie.</p>
         </div>
       </div>
       <div class="footer__legal">
